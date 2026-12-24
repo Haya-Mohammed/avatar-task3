@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:todo/core/resources/manager_radius.dart';
+import 'package:todo/core/resources/manager_text_style.dart';
+import 'package:todo/core/widgets/main_button.dart';
 import '../resources/manager_colors.dart';
 import '../resources/manager_height.dart';
 import '../resources/manager_strings.dart';
@@ -16,28 +19,16 @@ Widget customDialog({
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: ManagerHeight.h50),
-
-            SizedBox(height: ManagerHeight.h20),
+            SizedBox(height: ManagerHeight.h70),
             CircleAvatar(
               backgroundColor: color,
-              radius: 30,
-              child: Icon(
-                icon,
-                color: ManagerColors.primaryTextColor,
-              ),
+              radius: ManagerRadius.r30,
+              child: Icon(icon, color: ManagerColors.primaryTextColor),
             ),
             SizedBox(height: ManagerHeight.h20),
-            Text(message),
+            Text(message, style: mediumStyle()),
             SizedBox(height: ManagerHeight.h20),
-            MaterialButton(
-              color: color,
-              onPressed: onPressed,
-              child: Text(
-                ManagerStrings.done,
-                style: TextStyle(color: ManagerColors.primaryTextColor),
-              ),
-            ),
+            MainButton(title: ManagerStrings.done),
           ],
         ),
       ),
