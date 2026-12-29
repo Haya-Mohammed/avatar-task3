@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:todo/add_tasks/add_task_controller.dart';
+import 'package:todo/features/add_tasks/add_task_controller.dart';
 import 'package:todo/core/resources/manager_colors.dart';
 import 'package:todo/core/widgets/text_field.dart';
 
@@ -31,7 +31,7 @@ class _AddTaskViewState extends State<AddTaskView> {
           builder: (controller) {
             return Column(
               children: [
-                textField(
+                MainTextField(
                   controller: controller.titleController,
                   hint: "Title",
                   label: "Title",
@@ -39,7 +39,7 @@ class _AddTaskViewState extends State<AddTaskView> {
 
                 const SizedBox(height: 15),
 
-                textField(
+                MainTextField(
                   controller: controller.descController,
                   hint: "Description",
                   label: "Description",

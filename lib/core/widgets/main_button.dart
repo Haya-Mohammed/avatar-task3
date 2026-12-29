@@ -38,7 +38,7 @@ class MainButton extends StatelessWidget {
       ),
       child: isLoading
           ? CircularProgressIndicator()
-          : child ?? Text(title ?? "", style: textStyle ?? mediumStyle()),
+          : child ?? Text(title ?? "", style: textStyle ?? mediumStyle(color: ManagerColors.buttonsTextColor)),
     );
   }
 }

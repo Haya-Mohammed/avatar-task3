@@ -3,8 +3,8 @@ import 'package:flutter_datetime_picker_plus/flutter_datetime_picker_plus.dart';
 import 'package:get/get.dart';
 import 'package:todo/core/resources/manager_strings.dart';
 
-import '../core/dialogs/error_dialog.dart';
-import '../core/dialogs/success_dialog.dart';
+import '../../core/dialogs/error_dialog.dart';
+import '../../core/dialogs/success_dialog.dart';
 
 class AddTaskController extends GetxController {
   final titleController = TextEditingController();

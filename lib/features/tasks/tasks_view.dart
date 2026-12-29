@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:todo/add_tasks/add_task_view.dart';
+import 'package:todo/features/add_tasks/add_task_view.dart';
 import 'package:todo/core/resources/manager_colors.dart';
-import 'package:todo/tasks/tasks_controller.dart';
+import 'package:todo/features/tasks/tasks_controller.dart';
 
 class TasksView extends StatelessWidget {
   const TasksView({super.key});
