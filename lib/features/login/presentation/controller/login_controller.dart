@@ -10,7 +10,10 @@ class LoginController extends GetxController {
   void login() async{
     debugPrint("Login function");
 
-    LoginDataSource.loginApi(mobile: mobile.text, password: password.text);
+    var result = await LoginDataSource.loginApi(mobile: mobile.text, password: password.text);
+
+    print(result.token);
+    print(result.userData.name);
     
   }
 
