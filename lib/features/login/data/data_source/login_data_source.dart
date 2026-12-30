@@ -11,10 +11,7 @@ class LoginDataSource {
 
     var response = await dio.post(
       RequestConstantsEndpoints.login,
-      data: {
-        RequestConstants.mobile: request.mobile,
-        RequestConstants.password: request.password,
-      },
+      data: {RequestConstants.mobile: request.mobile, RequestConstants.password: request.password},
     );
     return LoginModel.fromJson(response.data);
   }

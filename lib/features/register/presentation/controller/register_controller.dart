@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:todo/constants/request_constants/request_constants.dart';
-import 'package:todo/constants/request_constants/request_constants_endpoints.dart';
 import 'package:todo/core/routes/routes.dart';
+import 'package:todo/features/register/data/data_source/register_data_source.dart';
+import 'package:todo/features/register/data/request/register_request.dart';
 
 class RegisterController extends GetxController {
   TextEditingController name = TextEditingController();
@@ -12,20 +12,15 @@ class RegisterController extends GetxController {
 
   void register() async {
     try {
-      debugPrint("Register");
-      Dio dio = Dio();
-      var response = await dio.post(
-        RequestConstantsEndpoints.register,
-        data: {
-          RequestConstants.name: name.text,
-          RequestConstants.mobile: mobile.text,
-          RequestConstants.password: password.text,
-          RequestConstants.passwordConfirmation: password.text,
-          RequestConstants.role: "user",
-        },
+      var result = await RegisterDataSource.registerApi(
+        request: RegisterRequest(
+          mobile: mobile.text,
+          password: password.text,
+          passwordConfirmation: password.text,
+          name: name.text,
+          role: "user",
+        ),
       );
-      debugPrint("Regsiter Data");
-      print(response.data);
     } on DioException catch (e) {
       debugPrint("Error in register");
       debugPrint(e.response?.data.toString());
